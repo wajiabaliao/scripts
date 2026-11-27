@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening CEStars...</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;padding:60px 20px;">
+
+  <h2>Opening CEStars...</h2>
+  <p>Please wait while your ITE session is prepared.</p>
+  <p id="countdown">5 seconds</p>
+
+  <iframe
+    src="https://dohub.ite.edu.sg/home_t.php"
+    style="display:none">
+  </iframe>
+
+  <script>
+    let seconds = 5;
+
+    const timer = setInterval(() => {
+      seconds--;
+
+      document.getElementById("countdown").textContent =
+        seconds + (seconds === 1 ? " second" : " seconds");
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+
+        window.location.replace(
+          "https://citrine.ite.edu.sg/cestars5/homeS.php"
+        );
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
